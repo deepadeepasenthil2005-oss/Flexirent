@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login | FlexiRent</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: #f8f9fa;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #0d6efd !important;
+    }
+    .navbar-brand {
+      font-weight: 600;
+      color: white !important;
+    }
+    .nav-link {
+      color: #e6e6e6 !important;
+      transition: color 0.2s ease;
+    }
+    .nav-link:hover,
+    .nav-link.active {
+      color: #fff !important;
+      font-weight: bold;
+    }
+
+    /* Login Section */
+    .login-section {
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-box {
+      background: #fff;
+      padding: 2.5rem 3rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 420px;
+      animation: fadeIn 0.8s ease;
+      text-align: center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-box h2 {
+      margin-top: 1rem;
+      margin-bottom: 1.5rem;
+      color: #0d6efd;
+      font-weight: bold;
+    }
+
+    .form-control.is-invalid {
+      border-color: #dc3545;
+      box-shadow: 0 0 4px rgba(220, 53, 69, 0.5);
+    }
+
+    .error-message {
+      color: #dc3545;
+      font-size: 0.9rem;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .footer {
+      background-color: #0d6efd;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: auto; /* keeps footer at bottom */
+    }
+
+    .note {
+      font-size: 0.9rem;
+      text-align: center;
+      margin-top: 10px;
+      color: #555;
+    }
+
+    /* Logo Styling inside login box */
+    .logo-img {
+      width: 100px;
+      height: auto;
+      animation: fadeIn 1s ease;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">FlexiRent</a>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="browse.html">Browse</a></li>
+          <li class="nav-item"><a class="nav-link" href="list-product.html">List Product</a></li>
+          <li class="nav-item"><a class="nav-link active" href="login.html">Login</a></li>
+          <li class="nav-item"><a class="nav-link" href="helpcenter.html">Help</a></li>
+          <li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li>
+          <li class="nav-item"><a class="nav-link" href="aboutus.html">About Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Login Section -->
+  <section class="login-section">
+    <div class="login-box">
+      <img src="images/logo.png" alt="FlexiRent Logo" class="logo-img">
+      <h2>Login to FlexiRent</h2>
+
+      <form id="loginForm" novalidate>
+        <div class="mb-3 text-start">
+          <label for="username" class="form-label">Username:</label>
+          <input type="text" class="form-control" id="username" placeholder="Enter your username">
+          <div class="error-message" id="userError">Username must contain only letters.</div>
+        </div>
+
+        <div class="mb-3 text-start">
+          <label for="password" class="form-label">Password:</label>
+          <input type="password" class="form-control" id="password" placeholder="Enter your password">
+          <div class="error-message" id="passError">Password must be at least 6 characters.</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Login</button>
+      </form>
+
+      <p class="note mt-3">
+        Don’t have an account? <a href="createaccount.html">Create one here</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 FlexiRent. All rights reserved.</p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom Validation Script -->
+  <script>
+    const form = document.getElementById("loginForm");
+    const username = document.getElementById("username");
+    const password = document.getElementById("password");
+    const userError = document.getElementById("userError");
+    const passError = document.getElementById("passError");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let valid = true;
+
+      // Username validation (letters only)
+      if (!/^[A-Za-z]+$/.test(username.value.trim())) {
+        username.classList.add("is-invalid");
+        userError.style.display = "block";
+        valid = false;
+      } else {
+        username.classList.remove("is-invalid");
+        userError.style.display = "none";
+      }
+
+      // Password validation (min 6 chars)
+      if (password.value.trim().length < 6) {
+        password.classList.add("is-invalid");
+        passError.style.display = "block";
+        valid = false;
+      } else {
+        password.classList.remove("is-invalid");
+        passError.style.display = "none";
+      }
+
+      if (!valid) return;
+
+      // Save user login in localStorage
+      const currentUser = { username: username.value.trim() };
+      localStorage.setItem("currentUser", JSON.stringify(currentUser));
+
+      alert(`Welcome, ${currentUser.username}!`);
+      window.location.href = "browse.html";
+    });
+  </script>
+
+</body>
+</html>

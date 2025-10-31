@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Recycle Smart - Login</title>
+<link href="css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root{
+    --green:#4a7c59; /* button color */
+    --dark:#355e3b;  /* header/footer */
+    --muted:#f9f9f9; /* page background */
+  }
+  body { 
+    margin:0; 
+    font-family: "Poppins", Arial; 
+    background:var(--muted); 
+    min-height:100vh; 
+    display:flex; 
+    flex-direction:column;
+  }
+  header, footer { 
+    background:var(--dark); 
+    color:#fff; 
+    text-align:center; 
+    padding:14px 18px; 
+  }
+  header h1 { margin:0; font-size:22px; }
+  .login-wrap { 
+    flex:1; /* takes all remaining space */
+    display:flex; 
+    align-items:center; 
+    justify-content:center; 
+    padding:28px; 
+  }
+  .card { 
+    max-width:420px; 
+    width:100%; 
+    padding:26px; 
+    border-radius:12px; 
+    box-shadow:0 8px 28px rgba(0,0,0,0.08); 
+    background:#fff;
+  }
+  .card h3 { color:var(--dark); margin-bottom:18px; text-align:center; }
+  .btn-primary { background:var(--green); border:none; }
+  .btn-primary:hover { background:var(--dark); }
+  footer p { margin:0; font-size:13px; }
+  .small-muted { font-size:13px; color:#666; text-align:center; margin-top:10px;}
+</style>
+</head>
+<body>
+<header>
+  <h1>Recycle Smart</h1>
+  <div class="small-muted">Smart Waste & Donation Platform</div>
+</header>
+
+<div class="login-wrap">
+  <div class="card">
+    <h3>Login</h3>
+    <form id="loginForm">
+      <div class="mb-3">
+        <label class="form-label">Name</label>
+        <input id="userName" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input id="userEmail" type="email" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input id="userPass" type="password" class="form-control" required>
+      </div>
+      <button class="btn btn-primary w-100" type="submit">Login</button>
+    </form>
+    <div class="small-muted">We'll keep your eco-journey safe locally (demo).</div>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2025 Recycle Smart</p>
+</footer>
+<script src="js/bootstrap.bundle.min.js"></sc
+
+<script>
+  const form = document.getElementById('loginForm');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('userName').value.trim();
+    const email = document.getElementById('userEmail').value.trim();
+    const pass = document.getElementById('userPass').value.trim();
+    if(!name || !email || !pass){ alert('Please fill all fields'); return; }
+    localStorage.setItem('userName', name);
+    localStorage.setItem('userEmail', email);
+    if(!localStorage.getItem('ecoPoints')) localStorage.setItem('ecoPoints', '0');
+    window.location.href = 'home.html';
+  });
+</script>
+</body>
+</html>

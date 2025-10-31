@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Account | FlexiRent</title>
+
+<!-- Bootstrap CSS -->
+<link href="css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+/* General Styles */
+body {
+  font-family: 'Open Sans', sans-serif;
+  background: #f8f9fa;
+  margin: 0;
+  padding: 0;
+}
+
+/* Navbar */
+.navbar {
+  background-color: #0d6efd;
+}
+.navbar-brand {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  color: white !important;
+}
+
+/* Navbar links */
+.navbar-nav .nav-link {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  color: #fff !important;
+  margin-left: 10px;
+  transition: 0.3s;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* Container */
+.container {
+  max-width: 700px;
+  background: #fff;
+  margin: 40px auto;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* Logo inside form */
+.logo {
+  display: block;
+  margin: 0 auto 20px auto;
+  width: 90px;
+  height: auto;
+  animation: fadeIn 1s ease;
+}
+
+/* Input focus */
+input:focus, textarea:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 6px rgba(13,110,253,0.3);
+  background-color: #eaf4ff;
+  transition: 0.3s;
+}
+
+/* Buttons */
+.hidden { display: none; }
+.btn-info { width: 100%; margin-top: 20px; font-size: 1.1rem; }
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 20px;
+  background: #0d6efd;
+  color: white;
+  margin-top: 40px;
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="index.html">FlexiRent</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="browse.html">Browse</a></li>
+        <li class="nav-item"><a class="nav-link" href="list-product.html">List Product</a></li>
+        <li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li>
+        <li class="nav-item"><a class="nav-link" href="yourorders.html">Your Orders</a></li>
+        <li class="nav-item"><a class="nav-link active" href="your account.html">Your Account</a></li>
+        <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li>
+        <li class="nav-item"><a class="nav-link" href="helpcenter.html">Help</a></li>
+        <li class="nav-item"><a class="nav-link" href="aboutus.html">About Us</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Your Account Section -->
+<div class="container">
+  <!-- ✅ Logo inside the form box -->
+  <img src="images/logo.png" alt="FlexiRent Logo" class="logo">
+
+  <h3 class="text-center mb-4">Your Account</h3>
+  <form id="accountForm" novalidate>
+    <div class="mb-3">
+      <label>Full Name</label>
+      <input type="text" class="form-control" id="name" disabled required pattern="[A-Za-z\s]+">
+      <div class="invalid-feedback">Please enter a valid name.</div>
+    </div>
+    <div class="mb-3">
+      <label>Email</label>
+      <input type="email" class="form-control" id="email" disabled required>
+      <div class="invalid-feedback">Please enter a valid email.</div>
+    </div>
+    <div class="mb-3">
+      <label>Phone</label>
+      <input type="text" class="form-control" id="phone" disabled required pattern="^\d{10}$">
+      <div class="invalid-feedback">Please enter a valid 10-digit phone number.</div>
+    </div>
+    <div class="mb-3">
+      <label>Address</label>
+      <textarea class="form-control" id="address" rows="3" disabled required></textarea>
+      <div class="invalid-feedback">Address cannot be empty.</div>
+    </div>
+
+    <div class="d-flex justify-content-center gap-2 flex-wrap">
+      <button type="button" class="btn btn-primary" id="editBtn">Edit</button>
+      <button type="submit" class="btn btn-success hidden" id="saveBtn">Save</button>
+      <button type="button" class="btn btn-secondary hidden" id="cancelBtn">Cancel</button>
+    </div>
+
+    <button type="button" class="btn btn-info" id="homeBtn">Home</button>
+  </form>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <p>© 2025 FlexiRent. All rights reserved.</p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="js/bootstrap.bundle.min.js"></script>
+
+<script>
+// Redirect if not logged in
+const currentUserEmail = localStorage.getItem('currentUser');
+if (!currentUserEmail) {
+  alert('Please login first!');
+  window.location.href = 'login.html';
+}
+
+// Load user data
+const userData = JSON.parse(localStorage.getItem('user_' + currentUserEmail));
+if(userData){
+  document.getElementById('name').value = userData.name;
+  document.getElementById('email').value = userData.email;
+  document.getElementById('phone').value = userData.phone;
+  document.getElementById('address').value = userData.address;
+}
+
+// Buttons and inputs
+const editBtn = document.getElementById('editBtn');
+const saveBtn = document.getElementById('saveBtn');
+const cancelBtn = document.getElementById('cancelBtn');
+const homeBtn = document.getElementById('homeBtn');
+const inputs = document.querySelectorAll('#accountForm input, #accountForm textarea');
+let originalValues = {};
+
+// Edit
+editBtn.addEventListener('click', () => {
+  inputs.forEach(input => originalValues[input.id] = input.value);
+  inputs.forEach(input => input.disabled = false);
+  editBtn.classList.add('hidden');
+  saveBtn.classList.remove('hidden');
+  cancelBtn.classList.remove('hidden');
+});
+
+// Cancel
+cancelBtn.addEventListener('click', () => {
+  inputs.forEach(input => input.value = originalValues[input.id]);
+  inputs.forEach(input => input.disabled = true);
+  editBtn.classList.remove('hidden');
+  saveBtn.classList.add('hidden');
+  cancelBtn.classList.add('hidden');
+});
+
+// Save
+document.getElementById('accountForm').addEventListener('submit', e => {
+  e.preventDefault();
+  let isValid = true;
+  inputs.forEach(input => {
+    if(!input.checkValidity()){
+      input.classList.add('is-invalid');
+      isValid = false;
+    } else {
+      input.classList.remove('is-invalid');
+    }
+  });
+  if(!isValid) return;
+
+  const updatedUser = {
+    name: document.getElementById('name').value,
+    email: currentUserEmail,
+    phone: document.getElementById('phone').value,
+    address: document.getElementById('address').value,
+    password: userData.password
+  };
+  localStorage.setItem('user_' + currentUserEmail, JSON.stringify(updatedUser));
+
+  inputs.forEach(input => input.disabled = true);
+  editBtn.classList.remove('hidden');
+  saveBtn.classList.add('hidden');
+  cancelBtn.classList.add('hidden');
+  alert('✅ Your account details have been updated!');
+});
+
+// Home button
+homeBtn.addEventListener('click', () => window.location.href = 'index.html');
+
+// Highlight active navbar link
+const currentPage = location.pathname.split("/").pop().toLowerCase();
+document.querySelectorAll('.nav-link').forEach(link => {
+  if(link.getAttribute('href').toLowerCase() === currentPage) link.classList.add('active');
+});
+</script>
+
+</body>
+</html>

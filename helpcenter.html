@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help Center | FlexiRent</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Open Sans', sans-serif; background:#f8f9fa; }
+
+    /* Navbar - Blue */
+    .navbar { background-color: #0d6efd !important; }
+    .navbar-brand, .nav-link { color: white !important; }
+    .nav-link:hover, .nav-link.active { font-weight: bold; text-decoration: underline; }
+
+    /* Footer - Blue */
+    footer { background-color: #0d6efd; color: white; }
+
+    /* Navbar toggler for mobile */
+    .navbar-toggler { border: 1px solid white; }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,1%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    /* Help Container */
+    .help-container { max-width: 700px; margin: 40px auto; }
+
+    /* FAQ Styling */
+    .faq-item { cursor:pointer; border-bottom:1px solid #ddd; padding:10px 0; }
+    .faq-item p { display:none; margin-top:5px; color:#555; }
+
+    /* Contact Form Styling */
+    .contact-form { background:#fff; padding:20px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1); margin-top:20px; }
+
+    /* Direct Contact Info */
+    .contact-info { background:#fff; padding:15px 20px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1); margin-top:20px; }
+    .contact-info h5 { margin-bottom:10px; }
+    .contact-info p { margin-bottom:5px; color:#555; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">FlexiRent</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav" id="navLinks">
+          <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="browse.html">Browse</a></li>
+          <li class="nav-item"><a class="nav-link" href="list-product.html">List Product</a></li>
+          <li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li>
+          <li class="nav-item"><a class="nav-link" href="yourorders.html">Your Orders</a></li>
+          <li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li>
+          <li class="nav-item"><a class="nav-link" href="your account.html">Your Account</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html" id="loginLink">Login</a></li>
+		  <li class="nav-item"><a class="nav-link active" href="helpcenter.html">Help</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" id="logoutLink" onclick="logout()" style="display:none;">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Help Center Content -->
+  <div class="help-container">
+    <h2 class="text-primary mb-3">Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <h5>How do I rent or buy a product? <span class="float-end">+</span></h5>
+      <p>Browse products, click "Rent" or "Buy," add items to cart, and checkout to complete your order.</p>
+    </div>
+    <div class="faq-item">
+      <h5>What payment methods do you accept? <span class="float-end">+</span></h5>
+      <p>We accept UPI, credit/debit cards, and cash on delivery where supported.</p>
+    </div>
+    <div class="faq-item">
+      <h5>How long can I rent an item? <span class="float-end">+</span></h5>
+      <p>Rent products from 1 to 30 days. Charges are per day.</p>
+    </div>
+    <div class="faq-item">
+      <h5>Can I cancel or return a rented item? <span class="float-end">+</span></h5>
+      <p>Cancellations allowed before pickup. No returns due to trust-based rentals.</p>
+    </div>
+
+    <!-- Direct Contact Info -->
+    <h2 class="text-primary mt-4">Contact Help Center</h2>
+    <div class="contact-info">
+      <h5>Reach Us Directly:</h5>
+      <p>Email: <a href="mailto:support@flexirent.com">support@flexirent.com</a></p>
+      <p>Phone: <a href="tel:+911234567890">+91 123 456 7890</a></p>
+      <p>Availability: Mon-Sat, 10:00 AM - 7:00 PM</p>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="contact-form">
+      <h5 class="mb-3">Or send us a message:</h5>
+      <form id="contactForm">
+        <div class="mb-3">
+          <label for="name" class="form-label">Your Name</label>
+          <input type="text" id="name" class="form-control" placeholder="Enter your name" required>
+        </div>
+        <div class="mb-3">
+          <label for="email" class="form-label">Your Email</label>
+          <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+        </div>
+        <div class="mb-3">
+          <label for="message" class="form-label">Message</label>
+          <textarea id="message" class="form-control" rows="4" placeholder="How can we help?" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="text-center py-3 mt-4">
+    &copy; 2025 FlexiRent. All Rights Reserved.
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Show/hide Login or Logout based on user
+    const currentUser = localStorage.getItem("currentUser");
+    if(currentUser){
+      document.getElementById("loginLink").style.display = "none";
+      document.getElementById("logoutLink").style.display = "block";
+    } else {
+      document.getElementById("loginLink").style.display = "block";
+      document.getElementById("logoutLink").style.display = "none";
+    }
+
+    function logout(){
+      localStorage.removeItem("currentUser");
+      alert("You have been logged out.");
+      window.location.href = "login.html";
+    }
+
+    // FAQ toggle
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const p = item.querySelector('p');
+        const span = item.querySelector('span');
+        if(p.style.display === 'block'){ p.style.display='none'; span.textContent='+'; }
+        else { p.style.display='block'; span.textContent='-'; }
+      });
+    });
+
+    // Contact form submit
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      alert('Thank you! Your message has been sent.');
+      e.target.reset();
+    });
+  </script>
+
+</body>
+</html>

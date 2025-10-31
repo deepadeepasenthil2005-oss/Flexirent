@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account | FlexiRent</title>
+<link href="css/bootstrap.min.css" rel="stylesheet">
+<style>
+  body { 
+    background: #f8f9fa; 
+    font-family: 'Open Sans', sans-serif; 
+    margin:0; 
+    padding:0; 
+  }
+
+  /* Container */
+  .container { 
+    max-width: 600px; 
+    background: white; 
+    margin: 30px auto; 
+    padding: 30px; 
+    border-radius: 10px; 
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+
+  h3 { 
+    text-align: center; 
+    margin-bottom: 25px; 
+  }
+
+  .logo {
+    display: block;
+    margin: 0 auto 20px auto;
+    width: 90px;
+    height: auto;
+    animation: fadeIn 1s ease;
+  }
+
+  input:focus, textarea:focus { 
+    border-color: #007bff; 
+    box-shadow: 0 0 6px rgba(0,123,255,0.3); 
+    background-color: #eaf4ff; 
+    transition: 0.3s; 
+  }
+
+  .is-invalid { border-color: red; }
+  .invalid-feedback { display: none; color: red; font-size: 0.9em; }
+
+  /* Navbar */
+  .navbar-custom { background-color: #007bff; }
+  .navbar-custom .navbar-brand,
+  .navbar-custom .nav-link { color: white !important; }
+  .navbar-custom .nav-link:hover { color: #dbe9ff !important; }
+  .navbar-custom .nav-link.active { 
+    text-decoration: underline; 
+    font-weight: 600; 
+  }
+
+  /* Footer */
+  footer { 
+    background-color: #007bff; 
+    color: white; 
+    text-align: center; 
+    padding: 15px 0; 
+    margin-top: 30px; 
+  }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-custom">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">FlexiRent</a>
+    <div class="collapse navbar-collapse justify-content-end">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link active" href="login.html">Login</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Create Account Form -->
+<div class="container">
+  <!-- ✅ Logo inside the form box -->
+  <img src="images/logo.png" alt="FlexiRent Logo" class="logo">
+
+  <h3>Create Account</h3>
+  <form id="createAccountForm" novalidate>
+    <div class="mb-3">
+      <label>Full Name</label>
+      <input type="text" id="name" class="form-control" required pattern="[A-Za-z\s]+">
+      <div class="invalid-feedback" id="nameError">❌ Only letters and spaces allowed</div>
+    </div>
+
+    <div class="mb-3">
+      <label>Email</label>
+      <input type="email" id="email" class="form-control" required>
+      <div class="invalid-feedback" id="emailError">❌ Enter a valid email</div>
+    </div>
+
+    <div class="mb-3">
+      <label>Phone</label>
+      <input type="text" id="phone" class="form-control" required pattern="^\d{10}$">
+      <div class="invalid-feedback" id="phoneError">❌ Phone must be 10 digits</div>
+    </div>
+
+    <div class="mb-3">
+      <label>Address</label>
+      <textarea id="address" class="form-control" rows="3" required></textarea>
+      <div class="invalid-feedback" id="addressError">❌ Address cannot be empty</div>
+    </div>
+
+    <div class="mb-3">
+      <label>Password</label>
+      <input type="password" id="password" class="form-control" required minlength="6">
+      <div class="invalid-feedback" id="passwordError">❌ Password must be at least 6 characters</div>
+    </div>
+
+    <div class="mb-3">
+      <label>Confirm Password</label>
+      <input type="password" id="confirmPassword" class="form-control" required minlength="6">
+      <div class="invalid-feedback" id="confirmPasswordError">❌ Passwords do not match</div>
+    </div>
+
+    <div class="text-center">
+      <button type="submit" class="btn btn-primary">Create Account</button>
+    </div>
+  </form>
+</div>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 FlexiRent. All rights reserved.</p>
+</footer>
+
+<!-- JavaScript -->
+<script src="js/bootstrap.bundle.min.js"></script>
+<script>
+const form = document.getElementById('createAccountForm');
+const password = document.getElementById('password');
+const confirmPassword = document.getElementById('confirmPassword');
+
+form.addEventListener('submit', function(e) {
+  e.preventDefault();
+  let isValid = true;
+
+  function showError(input, message) {
+    const errorDiv = document.getElementById(input.id + 'Error');
+    errorDiv.textContent = message;
+    errorDiv.style.display = 'block';
+    input.classList.add('is-invalid');
+    isValid = false;
+  }
+
+  function clearError(input) {
+    const errorDiv = document.getElementById(input.id + 'Error');
+    errorDiv.style.display = 'none';
+    input.classList.remove('is-invalid');
+  }
+
+  const nameInput = document.getElementById('name');
+  const emailInput = document.getElementById('email');
+  const phoneInput = document.getElementById('phone');
+  const addressInput = document.getElementById('address');
+
+  !nameInput.checkValidity() ? showError(nameInput,'❌ Only letters and spaces allowed') : clearError(nameInput);
+  !emailInput.checkValidity() ? showError(emailInput,'❌ Enter a valid email') : clearError(emailInput);
+  !phoneInput.checkValidity() ? showError(phoneInput,'❌ Phone must be 10 digits') : clearError(phoneInput);
+  !addressInput.checkValidity() ? showError(addressInput,'❌ Address cannot be empty') : clearError(addressInput);
+  !password.checkValidity() ? showError(password,'❌ Password must be at least 6 characters') : clearError(password);
+  password.value !== confirmPassword.value ? showError(confirmPassword,'❌ Passwords do not match') : clearError(confirmPassword);
+
+  if(!isValid) return;
+
+  const email = emailInput.value;
+  const user = {
+    name: nameInput.value,
+    email: email,
+    phone: phoneInput.value,
+    address: addressInput.value,
+    password: password.value
+  };
+
+  localStorage.setItem('user_' + email, JSON.stringify(user));
+  localStorage.setItem('currentUser', email);
+
+  window.location.href = 'your account.html';
+});
+
+form.querySelectorAll('input, textarea').forEach(input => {
+  input.addEventListener('input', () => {
+    const errorDiv = document.getElementById(input.id + 'Error');
+    errorDiv.style.display = 'none';
+    input.classList.remove('is-invalid');
+  });
+});
+</script>
+</body>
+</html>

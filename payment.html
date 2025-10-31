@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment | FlexiRent</title>
+
+  <!-- Bootstrap CSS -->
+  
+
+  <style>
+    body { font-family: 'Open Sans', sans-serif; background: #f8f9fa; }
+
+    .payment-container { max-width: 700px; margin: 40px auto; padding: 20px; background: #fff; border-radius: 10px; }
+    .payment-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #eee; }
+    .payment-item img { width: 70px; height: 70px; object-fit: cover; border-radius: 8px; }
+    .total { text-align: right; font-weight: bold; margin-top: 20px; }
+    .btn-pay { width: 100%; margin-top: 20px; }
+    .empty { text-align: center; padding: 30px; color: #555; }
+
+   
+    .navbar { background-color: #0d6efd !important; }
+    .navbar-brand, .nav-link { color: white !important; }
+    .nav-link:hover, .nav-link.active { font-weight: bold; text-decoration: underline; }
+
+    
+    footer { background-color: #0d6efd; color: white; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">FlexiRent</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="browse.html">Browse</a></li>
+          <li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Payment Section -->
+  <div class="payment-container">
+    <h2 class="mb-4 text-center">Payment</h2>
+    <div id="paymentItems"></div>
+    <div class="total" id="totalPrice"></div>
+    <button id="payButton" class="btn btn-primary btn-pay" style="display:none;">Pay Now</button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="text-center py-3 mt-4">
+    &copy; 2025 FlexiRent. All rights reserved.
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+
+
+  <!-- Payment JS -->
+  <script>
+    const checkout = JSON.parse(localStorage.getItem("checkoutData") || "{}");
+    const paymentItems = document.getElementById("paymentItems");
+    const totalPrice = document.getElementById("totalPrice");
+    const payButton = document.getElementById("payButton");
+
+    if(!checkout.items || checkout.items.length === 0) {
+      paymentItems.innerHTML = "<p class='empty'>Your cart is empty or session expired.</p>";
+    } else {
+      let total = 0;
+      checkout.items.forEach(item => {
+        const priceText = item.mode === "rent" 
+          ? `₹${item.rentPrice}/day × ${item.days} days = ₹${item.finalPrice}` 
+          : `₹${item.finalPrice} Buy`;
+        total += item.finalPrice;
+
+        const div = document.createElement("div");
+        div.className = "payment-item";
+        div.innerHTML = `
+          <img src="${item.image}" alt="${item.name}">
+          <div class="ms-3 flex-grow-1">
+            <h5>${item.name}</h5>
+            <p>${priceText}</p>
+          </div>
+        `;
+        paymentItems.appendChild(div);
+      });
+      totalPrice.textContent = `Total: ₹${total}`;
+      payButton.style.display = "block";
+    }
+
+    // Redirect to payment method page
+    payButton.addEventListener("click", () => {
+      window.location.href = "payment-method.html";
+    });
+  </script>
+
+</body>
+</html>
